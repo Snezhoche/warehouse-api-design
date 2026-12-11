@@ -1,1 +1,22 @@
+openapi: 3.0.3
+info:
+  title: Warehouse Inventory API (Materials)
+  description: API для управления материалами на складе.
+  version: 1.0.0
 
+servers:
+  - url: https://api.example.com/v1
+    description: Продакшн сервер
+
+paths:
+  /materials:
+    get:
+      summary: Получить список всех материалов.
+      description: Возвращает массив всех материалов зарегестрированных в системе.
+      responses:
+        '200':
+          description: Успешных ответ
+          content:
+            
+
+  
