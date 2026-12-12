@@ -40,10 +40,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Material'
-
-        '409':
-          description: Материал с таким названием уже существует
-
+                
         '400':
           description: Ошибка при создании материала
 
@@ -56,6 +53,12 @@ paths:
           required: true
           schema:
             type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MaterialUpdate'
 
       responses:
         '200':
@@ -63,7 +66,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/MaterialUpdate'
+                $ref: '#/components/schemas/Material'
       
         '404':
           description: Материал не найден
@@ -109,7 +112,7 @@ components:
         min_balance:
           type: number
           format: float
-          description: Обязательный мимнимальный остаток материала на складах (default 0)
+          description: Обязательный минимальный остаток материала на складах (default 0)
         note:
           type: string
           maxLength: 50
