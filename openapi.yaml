@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Warehouse Inventory API (Materials)
-  description: API для управления материалами на складе.
+  description: API для управления справочником материалов для склада.
   version: 1.0.0
 
 servers:
@@ -15,8 +15,117 @@ paths:
       description: Возвращает массив всех материалов зарегестрированных в системе.
       responses:
         '200':
-          description: Успешных ответ
+          description: Успешный ответ
           content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Material'
+
+
+    post:
+      summary: Создать новый материал
+      description: Добавление нового материала в справочник системы
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              items:
+                  $ref: '#/components/schemas/MaterialCreate'
+      responses:
+        '201'
+          description: Материал успешно добавлен в справочник
+          content:
+            schema:
+              items:
+                $ref: '#/components/schemas/Material'
+
+        '409'
+          description: Материал с таким названием уже существует
+
+        '400'
+          description: Ошибка при создании материала
+
+  /materials/{material_id}:
+    put:
+      summary: Обновить материал по ID
+      parametrs:
+        - name: material_id
+        in: path
+        required: true
+          schema:
+            type: integer
+
+      responses:
+        '200'
+          description: Материал успешно обновлён
+          content:
+            schema:
+              items:
+                $ref: '#/components/schemas/MaterialUpdate'
+      
+        '404'
+          description: Материал не найден
+          
+    delete:
+      summary: Удалить материал по ID
+      parametrs:
+        - name: material_id
+        in: path
+        required: true
+          schema:
+            type: integer
+
+      responses:
+        '200'
+          description: Материал успешно удалён
+          content:
+            schema:
+              items:
+                $ref: '#/components/schemas/Material'
+      
+        '404'
+          description: Материал не найден
+
+components:
+  schemas:
+    Material:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Уникальный идентификатор материала
+        name:
+          type: string
+          description: Наименование материала (уникальное)
+        category_id:
+          type: integer
+          description: ID категории материала
+        unit_id:
+          type: integer
+          description: ID единиц измерения материала
+        min_balance:
+          type: float
+          description: Обязательный мимнимальный остаток материала на складах (default 0)
+        note:
+          type: string
+          maxLenght: 50
+          description: Примечание (необязательное)
+          
+          
+                
+        
+            
+          
+        
+                
+              
+              
+                
+            
+          
             
 
   
