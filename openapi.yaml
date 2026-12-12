@@ -32,61 +32,55 @@ paths:
         content:
           application/json:
             schema:
-              items:
-                  $ref: '#/components/schemas/MaterialCreate'
+                $ref: '#/components/schemas/MaterialCreate'
       responses:
-        '201'
+        '201':
           description: Материал успешно добавлен в справочник
           content:
-            schema:
-              items:
+            application/json:
+              schema:
                 $ref: '#/components/schemas/Material'
 
-        '409'
+        '409':
           description: Материал с таким названием уже существует
 
-        '400'
+        '400':
           description: Ошибка при создании материала
 
   /materials/{material_id}:
     put:
       summary: Обновить материал по ID
-      parametrs:
+      parameters:
         - name: material_id
-        in: path
-        required: true
+          in: path
+          required: true
           schema:
             type: integer
 
       responses:
-        '200'
+        '200':
           description: Материал успешно обновлён
           content:
-            schema:
-              items:
+            application/json:
+              schema:
                 $ref: '#/components/schemas/MaterialUpdate'
       
-        '404'
+        '404':
           description: Материал не найден
           
     delete:
       summary: Удалить материал по ID
-      parametrs:
+      parameters:
         - name: material_id
-        in: path
-        required: true
+          in: path
+          required: true
           schema:
             type: integer
 
       responses:
-        '200'
-          description: Материал успешно удалён
-          content:
-            schema:
-              items:
-                $ref: '#/components/schemas/Material'
-      
-        '404'
+        '204':
+          description: Материал удалён (нет содержимого)
+        '404':
           description: Материал не найден
 
 components:
@@ -107,12 +101,54 @@ components:
           type: integer
           description: ID единиц измерения материала
         min_balance:
-          type: float
+          type: number
+          format: float
           description: Обязательный мимнимальный остаток материала на складах (default 0)
         note:
           type: string
-          maxLenght: 50
+          maxLength: 50
           description: Примечание (необязательное)
+
+    MaterialCreate:
+      type: object
+      required:
+        - name
+        - category_id
+        - unit_id
+        - min_balance
+        - note
+      properties:
+        name:
+          type: string
+        category_id:
+          type: integer
+        unit_id:
+          type: integer
+        min_balance:
+          type: number
+          format: float
+          default: 0
+        note:
+          type: string
+          maxLength: 50
+
+    MaterialUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        category_id:
+          type: integer
+        unit_id:
+          type: integer
+        min_balance:
+          type: number
+          format: float
+          default: 0
+        note:
+          type: string
+          maxLength: 50
+      
           
           
                 
